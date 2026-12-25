@@ -8,12 +8,10 @@ count:
   retroactive: false
 
 look:
-  style: classic
-  color: github
-  animations: true
-  background: none
-  border: false
-
+  look:
+  style: oled
+  color: purple
+  background: 0b0710
 cards:
   summary:
     title: null
