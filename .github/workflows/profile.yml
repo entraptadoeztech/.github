@@ -6,6 +6,10 @@ on:
     - cron: '39 */2 * * *'   # every 2 hours
   workflow_dispatch:
 
+concurrency:
+  group: update-readme-cards
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -14,8 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-      - uses: pedrocatalao/github-cool-readme@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pedrocatalao/github-cool-readme@54433545b14740c8885036604eb4c93160048c68 # v1
         with:
           token: ${{ secrets.CARDS_TOKEN }}
           output: ${{ runner.temp }}/cards
@@ -23,17 +27,29 @@ jobs:
       # don't add to the history of your main branch.
       - name: Publish the cards on the cards branch
         run: |
+          set -euo pipefail
+
           # With "cards: []" in cool-readme.yml the cards are off, and there's nothing to publish.
-          if ! ls "$RUNNER_TEMP"/cards/*.svg >/dev/null 2>&1; then echo "No cards: they're off"; exit 0; fi
+          shopt -s nullglob
+          cards=("$RUNNER_TEMP"/cards/*.svg)
+          if ((${#cards[@]} == 0)); then
+            echo "No cards: they're off"
+            exit 0
+          fi
+
           git fetch --quiet --depth 1 origin cards:refs/remotes/origin/cards 2>/dev/null || true # not there on the first run
           git switch --quiet --orphan cards
-          cp "$RUNNER_TEMP"/cards/*.svg .
-          git add -- *.svg
+
+          find . -maxdepth 1 -type f -name '*.svg' -delete
+          cp "${cards[@]}" .
+          git add -- '*.svg'
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit --quiet -m 'Update README cards'
-          if git rev-parse --quiet --verify origin/cards >/dev/null && git diff --quiet origin/cards HEAD; then
+
+          if git rev-parse --quiet --verify origin/cards >/dev/null && git diff --cached --quiet origin/cards -- '*.svg'; then
             echo "No changes"
             exit 0
           fi
+
+          git commit --quiet -m 'Update README cards'
           git push --force origin cards
