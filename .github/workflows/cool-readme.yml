@@ -18,6 +18,7 @@ jobs:
       - uses: pedrocatalao/github-cool-readme@v1
         with:
           token: ${{ secrets.CARDS_TOKEN }}
+          config: .github/workflows/profile.yml
           output: ${{ runner.temp }}/cards
       # The cards live on their own branch, as a single commit replaced on each change, so they
       # don't add to the history of your main branch.
