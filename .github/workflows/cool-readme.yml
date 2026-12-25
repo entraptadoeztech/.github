@@ -19,19 +19,50 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - uses: pedrocatalao/github-cool-readme@v1
+
+      - name: Generate README cards
+        id: generate
+        continue-on-error: true
+        uses: pedrocatalao/github-cool-readme@v1
         with:
           token: ${{ secrets.CARDS_TOKEN }}
           config: cool-readme.yml
           output: ${{ runner.temp }}/cards
+
+      - name: Retry README cards
+        id: retry
+        if: steps.generate.outcome == 'failure'
+        continue-on-error: true
+        uses: pedrocatalao/github-cool-readme@v1
+        with:
+          token: ${{ secrets.CARDS_TOKEN }}
+          config: cool-readme.yml
+          output: ${{ runner.temp }}/cards
+
+      - name: Retry README cards again
+        id: retry-again
+        if: steps.generate.outcome == 'failure' && steps.retry.outcome == 'failure'
+        continue-on-error: true
+        uses: pedrocatalao/github-cool-readme@v1
+        with:
+          token: ${{ secrets.CARDS_TOKEN }}
+          config: cool-readme.yml
+          output: ${{ runner.temp }}/cards
+
       # The cards live on their own branch, as a single commit replaced on each change, so they
       # don't add to the history of your main branch.
       - name: Publish the cards on the cards branch
+        if: always()
         shell: bash
         run: |
           set -euo pipefail
-          shopt -s nullglob
 
+          if [[ '${{ steps.generate.outcome }}' != 'success' && '${{ steps.retry.outcome }}' != 'success' && '${{ steps.retry-again.outcome }}' != 'success' ]]; then
+            echo 'Card generation failed after retries'
+            exit 1
+          fi
+
+          shopt -s nullglob
           cards=("$RUNNER_TEMP"/cards/*.svg)
           git fetch --quiet --depth 1 origin +refs/heads/cards:refs/remotes/origin/cards 2>/dev/null || true
 
