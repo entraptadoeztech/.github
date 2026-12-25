@@ -36,6 +36,6 @@ And also join my [org!](https://github.com/The-Space-Outlaws)
 ︶⊹︶︶୨୧︶︶⊹︶︶⊹︶︶୨୧︶︶⊹︶︶⊹︶
 ✦ . 　⁺ 　 . ✦ . 　⁺ 　 . ✦ . 　⁺ 　 . ✦ . 　⁺ 　 .
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/you/you/cards/summary-dark.svg">
-  <img src="https://raw.githubusercontent.com/entraptadoeztech/.github/cards/summary-light.svg" width="400" alt="GitHub stats">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/entraptadoeztech/.github/refs/heads/cards/summary-dark.svg">
+  <img src="https://raw.githubusercontent.com/entraptadoeztech/.github/refs/heads/cards/summary-light.svg" width="400" alt="GitHub stats">
 </picture>
