@@ -3,7 +3,7 @@ name: Update README cards
 
 on:
   schedule:
-    - cron: '*/5 * * * *'   # every 5 minutes (GitHub Actions minimum interval)
+    - cron: '0 6 * * *'     # once daily, at 06:00 UTC
   workflow_dispatch:
 
 permissions:
@@ -18,12 +18,13 @@ jobs:
       - uses: pedrocatalao/github-cool-readme@v1
         with:
           token: ${{ secrets.CARDS_TOKEN }}
+          config: cool-readme.yml
           output: ${{ runner.temp }}/cards
       # The cards live on their own branch, as a single commit replaced on each change, so they
       # don't add to the history of your main branch.
       - name: Publish the cards on the cards branch
         run: |
-          # With "cards: []" in cool-readme.yml the cards are off, and there's nothing to publish.
+          # With "show: []" in cool-readme.yml the cards are off, and there's nothing to publish.
           if ! ls "$RUNNER_TEMP"/cards/*.svg >/dev/null 2>&1; then echo "No cards: they're off"; exit 0; fi
           git fetch --quiet --depth 1 origin cards:refs/remotes/origin/cards 2>/dev/null || true # not there on the first run
           git switch --quiet --orphan cards
