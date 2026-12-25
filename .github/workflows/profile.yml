@@ -1,5 +1,18 @@
- show: [contributions]
- look:
+user: entraptadoeztech
+count:
+  private: true
+  orgs: true
+look:
   style: oled
-  color: purple
-  background: 0b0710
+cards:
+  languages:
+    count: 6
+    hide: [Batchfile, PHP, HCL, Jinja, JavaScript]
+    repos:
+      juca: 0
+    other: false
+  contributions:
+    open: true
+    hide: [anuraghazra/github-readme-stats]
+  summary:
+    ring: github
