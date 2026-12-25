@@ -3,7 +3,7 @@ name: Update README cards
 
 on:
   schedule:
-    - cron: '39 */2 * * *'   # every 2 hours
+    - cron: '*/*5 * * * *'   # every 5 minutes (minimum GitHub Actions schedule interval)
   workflow_dispatch:
 
 permissions:
