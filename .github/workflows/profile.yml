@@ -1,5 +1,3 @@
-user: entraptadoeztech
-
 show: [summary, languages, weekly, streaks]
 
 count:
@@ -8,10 +6,10 @@ count:
   retroactive: false
 
 look:
-  look:
   style: oled
   color: purple
   background: 0b0710
+
 cards:
   summary:
     title: null
