@@ -1,0 +1,51 @@
+user: null                # defaults to the token's owner
+
+show: [summary, languages, contributions, weekly]   # the cards, in README order; [] for none
+                          # also: streaks, about, repos, downloads
+
+count:
+  private: true           # private repos in the numbers
+  orgs: true              # repos of organizations you belong to
+  retroactive: false      # also count old commits made with an email you added to GitHub later (slower)
+
+look:
+  style: classic          # classic, oled (square pixels), dotmatrix (round LEDs) or floating (round LEDs, no grid)
+  color: github           # GitHub's blue and greens; amber, green, purple, cyan, red, blue, cyber or pink: what highlights
+  animations: true        # false: still cards
+  background: none        # the page shows through (amber and green go darker on light pages), or a colour
+                          # without #, like 030506: the same for every viewer, the text in shades that suit it
+  border: false           # classic only: a thin outline, like GitHub's boxes
+
+cards:
+  summary:
+    title: null           # small, on the header line
+    ring: percent         # or github: the GitHub logo in the ring, the percentage in the title
+  languages:
+    title: Most used languages   # null hides it
+    count: 6              # up to 6, "Other" included
+    hide: []              # language names; their share is dropped
+    repos: {}             # weight per repo, "repo" for your own, "owner/repo" otherwise; 0 leaves it out
+    other: true           # fold the rest into "Other"; false: the shown ones share 100%
+  contributions:
+    title: Notable contributions
+    count: 6              # 3 in view at a time; the rest scroll past in a loop
+    open: true            # open pull requests count too, not only merged ones
+    pin: []               # shown first; pull requests closed without merging never count
+    hide: []
+  weekly:
+    title: Weekly rhythm
+  streaks:
+    title: Streaks
+  about:
+    title: About
+    headline: null        # shown large; *words* like these in the accent colour, here and below
+    lines: []             # a line each, wrapped; more than fit scroll past, the facts taking turns under them
+    facts: {}             # label: text, a line each under the lines
+  repos:
+    title: Top repos
+    count: 6              # up to 6
+    hide: []              # your repos left out: "repo" or "owner/repo"
+  downloads:
+    title: Most downloaded
+    count: 6              # up to 6
+    hide: []              # your repos left out: "repo" or "owner/repo"
