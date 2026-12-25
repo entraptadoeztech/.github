@@ -3,7 +3,10 @@ count:
   private: true
   orgs: true
 look:
+  look:
   style: oled
+  color: purple
+  background: 0b0710
 cards:
   languages:
     count: 6
