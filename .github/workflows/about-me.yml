@@ -1,0 +1,17 @@
+# Preview: npm run preview, then open out/preview/index.html
+look:
+  style: oled
+  color: amber
+  background: 0d0b07
+cards:
+  about:
+    headline: "Hi, I'm *entrapta*"
+    lines:
+      - "I am a web developer that started this year"
+      - "I also like music & I play the clarinet."
+      - "Lately I've been exploring eaglercraft stuff and even made my own server."
+    facts:
+      "Est": "2012"
+      "Based in": "US"
+  summary:
+    ring: github
