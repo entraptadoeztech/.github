@@ -6,6 +6,10 @@ on:
     - cron: '0 6 * * *'     # once daily, at 06:00 UTC
   workflow_dispatch:
 
+concurrency:
+  group: cool-readme-cards
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -23,18 +27,28 @@ jobs:
       # The cards live on their own branch, as a single commit replaced on each change, so they
       # don't add to the history of your main branch.
       - name: Publish the cards on the cards branch
+        shell: bash
         run: |
-          # With "show: []" in cool-readme.yml the cards are off, and there's nothing to publish.
-          if ! ls "$RUNNER_TEMP"/cards/*.svg >/dev/null 2>&1; then echo "No cards: they're off"; exit 0; fi
-          git fetch --quiet --depth 1 origin cards:refs/remotes/origin/cards 2>/dev/null || true # not there on the first run
+          set -euo pipefail
+          shopt -s nullglob
+
+          cards=("$RUNNER_TEMP"/cards/*.svg)
+          git fetch --quiet --depth 1 origin +refs/heads/cards:refs/remotes/origin/cards 2>/dev/null || true
+
           git switch --quiet --orphan cards
-          cp "$RUNNER_TEMP"/cards/*.svg .
-          git add -- *.svg
+          find . -maxdepth 1 -type f -name '*.svg' -delete
+          if ((${#cards[@]})); then
+            cp "${cards[@]}" .
+          fi
+          git add -A -- '*.svg'
+
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit --quiet -m 'Update README cards'
-          if git rev-parse --quiet --verify origin/cards >/dev/null && git diff --quiet origin/cards HEAD; then
-            echo "No changes"
+
+          if git rev-parse --quiet --verify refs/remotes/origin/cards >/dev/null && git diff --cached --quiet refs/remotes/origin/cards --; then
+            echo 'No cards changed'
             exit 0
           fi
-          git push --force origin cards
+
+          git commit --quiet --allow-empty -m 'Update README cards'
+          git push --force-with-lease origin HEAD:cards
