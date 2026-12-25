@@ -1,45 +1,5 @@
-show: [summary, languages, weekly, streaks]
-
-count:
-  private: true
-  orgs: true
-  retroactive: false
-
-look:
+ show: [contributions]
+ look:
   style: oled
   color: purple
   background: 0b0710
-
-cards:
-  summary:
-    title: null
-    ring: percent
-  languages:
-    title: Most used languages
-    count: 6
-    hide: []
-    repos: {}
-    other: true
-  contributions:
-    title: Notable contributions
-    count: 6
-    open: true
-    pin: []
-    hide: []
-  weekly:
-    title: Weekly rhythm
-  streaks:
-    title: Streaks
-  about:
-    title: About
-    headline: null
-    lines: []
-    facts: {}
-  repos:
-    title: Top repos
-    count: 6
-    hide: []
-  downloads:
-    title: Most downloaded
-    count: 6
-    hide: []
